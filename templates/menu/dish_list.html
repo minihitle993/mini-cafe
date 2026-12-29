@@ -1,0 +1,31 @@
+{% extends "menu/base_menu.html" %}
+
+{% block title %}{% if category %}{{ category.name }}{% else %}Меню{% endif %} — Мини-кафе{% endblock %}
+
+{% block menu_content %}
+    <h1>{% if category %}{{ category.name }}{% else %}Всё меню{% endif %}</h1>
+
+    <form method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="Поиск по названию">
+        <select name="sort">
+            <option value="">По названию</option>
+            <option value="price" {% if sort == "price" %}selected{% endif %}>Сначала дешёвые</option>
+            <option value="-price" {% if sort == "-price" %}selected{% endif %}>Сначала дорогие</option>
+        </select>
+        <button type="submit">Показать</button>
+    </form>
+    <br>
+
+    <div class="cards">
+        {% for dish in dishes %}
+            <div class="card">
+                {% if dish.image %}<img src="{{ dish.image.url }}" alt="{{ dish.name }}">{% endif %}
+                <h3><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+                <p>{{ dish.weight }} г</p>
+                <p><strong>{{ dish.price }} сум</strong></p>
+            </div>
+        {% empty %}
+            <p>Блюд не найдено.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

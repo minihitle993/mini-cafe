@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Спасибо за заказ — Мини-кафе{% endblock %}
+
+{% block content %}
+    <h1>Спасибо за заказ!</h1>
+    <p>Номер заказа: <strong>{{ order.pk }}</strong></p>
+    <p>Сумма: <strong>{{ order.get_total }} сум</strong></p>
+    <p><a href="{% url 'menu:list' %}">Вернуться в меню</a></p>
+{% endblock %}

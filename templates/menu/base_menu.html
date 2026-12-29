@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="layout">
+    <aside>
+        <h3>Категории</h3>
+        <ul>
+            <li><a href="{% url 'menu:list' %}" {% if not category %}class="active"{% endif %}>Все блюда</a></li>
+            {% for item in categories %}
+                <li><a href="{{ item.get_absolute_url }}" {% if item == category %}class="active"{% endif %}>{{ item.name }}</a></li>
+            {% endfor %}
+        </ul>
+    </aside>
+    <section class="content">
+        {% block menu_content %}{% endblock %}
+    </section>
+</div>
+{% endblock %}

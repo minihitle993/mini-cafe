@@ -1,0 +1,18 @@
+{% extends "menu/base_menu.html" %}
+
+{% block title %}{{ dish.name }} — Мини-кафе{% endblock %}
+
+{% block menu_content %}
+    <h1>{{ dish.name }}</h1>
+    {% if dish.image %}<img class="photo" src="{{ dish.image.url }}" alt="{{ dish.name }}">{% endif %}
+    <p>Категория: <a href="{{ dish.category.get_absolute_url }}">{{ dish.category.name }}</a></p>
+    {% if dish.description %}<p>{{ dish.description|linebreaksbr }}</p>{% endif %}
+    <p>Вес порции: {{ dish.weight }} г</p>
+    <p><strong>Цена: {{ dish.price }} сум</strong></p>
+
+    <form method="post" action="{% url 'cart:add' dish.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Добавить в корзину</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Мини-кафе{% endblock %}</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #faf7f2; color: #2b2320; }
+        header { background: #4a2f23; padding: 14px 24px; display: flex; gap: 24px; }
+        header a { color: #fff; text-decoration: none; }
+        main { max-width: 960px; margin: 0 auto; padding: 24px; }
+        a { color: #8a4b2a; }
+        .layout { display: flex; gap: 32px; flex-wrap: wrap; }
+        aside { width: 180px; }
+        aside ul { list-style: none; padding: 0; line-height: 2; }
+        aside .active { font-weight: bold; }
+        .content { flex: 1; min-width: 280px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+        .card { background: #fff; border: 1px solid #e8dfd3; border-radius: 10px; padding: 14px; }
+        .card img, .photo { max-width: 100%; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { border: 1px solid #e8dfd3; padding: 8px; text-align: left; }
+        input, select, textarea, button { font: inherit; padding: 6px 10px; }
+        button { background: #8a4b2a; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+        td form { display: inline; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'menu:list' %}">Меню</a>
+        <a href="{% url 'cart:detail' %}">Корзина ({{ cart_count }})</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
